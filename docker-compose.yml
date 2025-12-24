@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  euroxmr-bot:
+    build: .
+    container_name: euroxmr-bot
+    restart: unless-stopped
+    volumes:
+      # Database persistence - stored on C:\discord-bots\euroxmr
+      - C:\discord-bots\euroxmr:/data
+    env_file:
+      # .env file stored on C:\discord-bots\euroxmr\.env
+      - C:\discord-bots\euroxmr\.env
+    environment:
+      - TZ=Europe/Paris
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
