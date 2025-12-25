@@ -379,10 +379,9 @@ def format_hashrate(h: float) -> str:
 # ==================== BOT SETUP ====================
 
 intents = discord.Intents.default()
-# NOTE: Active ces intents dans Discord Developer Portal > Bot > Privileged Gateway Intents
-# pour bénéficier de toutes les fonctionnalités (welcome messages, role sync)
-# intents.members = True
-# intents.message_content = True
+# IMPORTANT: Active ces intents dans Discord Developer Portal > Bot > Privileged Gateway Intents
+intents.members = True          # Pour on_member_join et role sync
+intents.message_content = True  # Pour les commandes texte
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 db = Database(DATABASE_PATH)
